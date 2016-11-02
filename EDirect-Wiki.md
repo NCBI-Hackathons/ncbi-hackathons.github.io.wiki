@@ -47,6 +47,11 @@ If the EDirect scripts will be moved to another location, the configuration file
 
 ## Examples
 
+#### Searching and filtering
+   esearch -db pubmed -query "opsin gene conversion" |
+   elink -related |
+   efilter -query "tetrachromacy"
+
 ## Resources
 * <a href="https://www.ncbi.nlm.nih.gov/books/NBK179288/pdf/Bookshelf_NBK179288.pdf">pdf manual</a>
 
