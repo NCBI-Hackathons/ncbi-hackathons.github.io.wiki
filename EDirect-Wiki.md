@@ -47,11 +47,37 @@ If the EDirect scripts will be moved to another location, the configuration file
 
 ## Examples
 
-#### Searching and filtering
+### Searching and Filtering
     esearch -db pubmed -query "opsin gene conversion" |
     elink -related |
     efilter -query "tetrachromacy"
 
+### XML Document Summaries
+
+     esearch -db pubmed -query "Garber ED [AUTH] AND PNAS [JOUR]" |
+     elink -related |
+     efilter -query "mouse" |
+     efetch -format docsum
+
+will generate an XML document summary set:
+
+     <eSummaryResult>
+    <DocumentSummarySet status="OK">
+      <DbBuild>Build150407-2207m.3</DbBuild>
+      <DocumentSummary>
+        <Id>19650888</Id>
+        <PubDate>2009 Aug 3</PubDate>
+        <EPubDate>2009 Aug 3</EPubDate>
+        <Source>BMC Microbiol</Source>
+        <Authors>
+          <Author>
+            <Name>Cano V</Name>
+            <AuthType>Author</AuthType>
+            <ClusterID></ClusterID>
+          </Author>
+          <Author>
+            <Name>Moranta D</Name>
+            ...
 ## Resources
 * <a href="https://www.ncbi.nlm.nih.gov/books/NBK179288/pdf/Bookshelf_NBK179288.pdf">pdf manual</a>
 
