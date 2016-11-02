@@ -62,6 +62,6 @@ If the EDirect scripts will be moved to another location, the configuration file
 
 * links
 
-<a href ="https://www.ncbi.nlm.nih.gov/books/NBK179288/">EDirect Homepage</a>
+  <a href ="https://www.ncbi.nlm.nih.gov/books/NBK179288/">EDirect Homepage</a>
 
 ## Comments
