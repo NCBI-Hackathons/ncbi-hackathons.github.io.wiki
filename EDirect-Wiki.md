@@ -78,6 +78,42 @@ will generate an XML document summary set:
           <Author>
             <Name>Moranta D</Name>
             ...
+### Gene Aliases
+
+    esearch -db gene -query "Liver cancer AND Homo sapiens" | efetch -format docsum | xtract -pattern  
+    DocumentSummary -element Name OtherAliases OtherDesignations
+
+### Genomic sequence fastas from RefSeq assembly for specified taxonomic designation
+   
+    wget `esearch -db assembly -query "Leptospira alstonii" | efetch -format docsum | xtract -pattern FtpPath -sep   
+    "\n" -element FtpPath | grep GCF | awk -F"/" '{print $0"/"$NF"_genomic.fna.gz"}'`
+
+### Get organellar contigs from genbank
+    
+    esearch -db nuccore -query "LKAM01" | efetch -format fasta
+
+### Retrieve fasta for genes on a specified sequence
+
+    asn2fasta -id NC_000023-feats gene_fasta
+    efetch -db nuccore -id NC_000023 -format gene_fasta
+
+### Complete taxonomy (KPCOFG) for taxids.
+
+    efetch -db taxonomy -id 9606,1234,81726 -format xml | xtract -pattern Taxon -tab "," -first TaxId  
+    ScientificName -group Taxon -KING "(-)" -PHYL "(-)" -CLSS "(-)" -ORDR "(-)" -FMLY "(-)" -GNUS "(-)" -block    
+    "*/Taxon" -match "Rank:kingdom" -KING ScientificName -block "*/Taxon" -match "Rank:phylum" -PHYL ScientificName 
+    -block "*/Taxon" -match "Rank:class" -CLSS ScientificName -block "*/Taxon" -match "Rank:order" -ORDR 
+    ScientificName -block "*/Taxon" -match "Rank:family" -FMLY ScientificName -block "*/Taxon" -match "Rank:genus" 
+    -GNUS ScientificName -group Taxon -tab "," -element "&KING" "&PHYL" "&CLSS" "&ORDR" "&FMLY" "&GNUS"
+
+### All the protein sequences from both the bacterial and archaeal complete genome sequences [User request.]
+    
+    esearch -db assembly -query '("Bacteria"[Organism] OR "Archaea"[Organism]) AND (latest[filter] AND "complete   
+    genome"[filter] AND all[filter] NOT anomalous[filter])' | elink -target nuccore -batch | elink -target protein 
+    -batch | efetch -db protein -format fasta 
+
+WARNING: Large result set.
+    
 ## Resources
 * <a href="https://www.ncbi.nlm.nih.gov/books/NBK179288/pdf/Bookshelf_NBK179288.pdf">pdf manual</a>
 
