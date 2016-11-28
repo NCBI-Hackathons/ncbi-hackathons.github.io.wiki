@@ -1,4 +1,4 @@
-# Welcome to the EDirect Wiki
+# EDirect!
 
 ## Introduction
 
